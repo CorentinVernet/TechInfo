@@ -1,104 +1,104 @@
-<p align="center"><img src="web/icons/icon-192.png" width="96" alt="Logo TechInfo"></p>
+<p align="center"><img src="web/icons/icon-192.png" width="96" alt="TechInfo logo"></p>
 
-# TechInfo (version GitHub Pages)
+# TechInfo (GitHub Pages version)
 
-Site de veille tech **100 % statique** : aucun serveur, aucune base de données, aucun secret.
-Une tâche GitHub Actions lit ~55 flux RSS toutes les 3 h, classe les articles par règles (**sans IA**), et publie le résultat sur GitHub Pages. Le navigateur du visiteur fait le reste : recherche, filtres, favoris, « lu / non lu » (gardés dans **son** navigateur, rien n'est envoyé nulle part).
+A **100% static** tech-watch site: no server, no database, no secrets.
+A GitHub Actions job reads ~55 RSS feeds every 3 hours, ranks the articles by rules (**no AI**), and publishes the result to GitHub Pages. The visitor's browser does the rest: search, filters, favorites, "read / unread" (kept in **their own** browser, nothing is sent anywhere).
 
-## Mettre en ligne (gratuit)
+## Get it online (free)
 
-Il faut un compte GitHub (gratuit) et un dépôt **public** : GitHub Pages et GitHub Actions sont gratuits pour les dépôts publics.
+You need a GitHub account (free) and a **public** repository: GitHub Pages and GitHub Actions are free for public repositories.
 
-1. **Créer le dépôt** : github.com → « New repository » → nom `techinfo` (ou autre), visibilité **Public**, sans README ni .gitignore.
-2. **Envoyer le code** (depuis ce dossier, dans un terminal) :
+1. **Create the repository**: github.com → "New repository" → name `techinfo` (or another), visibility **Public**, without README or .gitignore.
+2. **Send the code** (from this folder, in a terminal):
    ```bash
    git init -b main
    git add .
    git commit -m "TechInfo"
-   git remote add origin https://github.com/VOTRE-PSEUDO/techinfo.git
+   git remote add origin https://github.com/YOUR-USERNAME/techinfo.git
    git push -u origin main
    ```
-   GitHub n'accepte plus le mot de passe en HTTPS : connectez-vous d'abord avec la CLI GitHub (`gh auth login`) ou utilisez une clé SSH. Sans git, vous pouvez aussi glisser-déposer les fichiers sur la page du dépôt, **y compris le dossier caché `.github`** (affichez les fichiers cachés avec `Ctrl+H`).
-3. **Activer Pages** : dépôt → *Settings* → *Pages* → *Build and deployment* → *Source* : **GitHub Actions**.
-4. **Lancer la première mise à jour** : onglet *Actions* → « Mise à jour du site » → *Run workflow*. Comptez 2 à 5 minutes. Si l'étape `deploy` échoue avec une erreur sur Pages, c'est que l'étape 3 n'était pas faite : faites-la puis relancez (*Re-run all jobs*).
-5. **Adresse du site** : `https://VOTRE-PSEUDO.github.io/techinfo/` (affichée aussi à la fin de l'exécution).
+   GitHub no longer accepts passwords over HTTPS: log in first with the GitHub CLI (`gh auth login`) or use an SSH key. Without git, you can also drag and drop the files onto the repository page, **including the hidden `.github` folder** (show hidden files with `Ctrl+H`).
+3. **Enable Pages**: repository → *Settings* → *Pages* → *Build and deployment* → *Source*: **GitHub Actions**.
+4. **Run the first update**: *Actions* tab → "Mise à jour du site" → *Run workflow*. Allow 2 to 5 minutes. If the `deploy` step fails with an error about Pages, step 3 was not done: do it, then run it again (*Re-run all jobs*).
+5. **Site address**: `https://YOUR-USERNAME.github.io/techinfo/` (also shown at the end of the run).
 
-Ensuite tout est automatique : le site se met à jour toutes les 3 h (GitHub peut retarder de quelques minutes) et à chaque `git push` sur `main`.
+After that everything is automatic: the site updates every 3 hours (GitHub may delay it by a few minutes) and on every `git push` to `main`.
 
-## Utiliser le site
-- **Navigation** (barre du bas sur téléphone, en haut sur ordinateur) : **Briefing** (sélection du jour), **Pour moi**, **Explorer**, **Favoris**, **Apprendre**, **Réglages**.
-- **Stories du jour** : en haut de *Briefing* et de *Pour moi*, jusqu'à 10 actualités en plein écran (2 par source au plus), qui avancent seules (pause, flèches, zones de gauche et de droite). Elles se terminent par « Tu es à jour ! ». L'anneau coloré disparaît une fois la story vue ; une story vue n'est pas comptée comme article lu.
-- **Logos et images** : chaque source a son logo (ou, s'il est introuvable, sa première lettre). Les articles dont le flux fournit une image l'affichent en miniature (réglage *Afficher les images des articles*).
-- **Apprendre** : **mot du jour**, **quiz du jour** (5 questions, le premier score compte), **glossaire** consultable, **série de jours** (lire un article, finir les stories ou faire le quiz) et **bilan de la semaine** (rappelé le lundi dans *Briefing*).
-- **Ça monte** : dans *Briefing* et *Explorer*, les sujets cités plus que d'habitude sur 24 h, dans au moins 2 sources.
-- **Suivre un sujet** : recherchez un mot, puis touchez « ☆ Suivre » ; ses articles s'ajoutent à *Pour moi*, avec le nombre de nouveautés. La liste se gère aussi dans *Réglages → Sujets suivis*.
-- **Niveau de lecture** : *Adulte à l'aise avec l'informatique* (tout voir, par défaut), *Adulte débutant* (masque le plus technique) ou *Enfant* (sujets simples ; ni sécurité, ni finance, ni sujets sensibles). Les deux derniers ajoutent à chaque carte une explication **En clair** et les mots à connaître. Tout se fait par règles, sans IA : le résumé de la source n'est jamais réécrit, et ce filtre **n'est pas un contrôle parental** (il peut laisser passer un article inadapté).
-- **Changer d'appareil** : *Réglages → Changer d'appareil* exporte réglages, catégories, sujets, favoris, lectures et série (fichier ou code à coller). À l'import, les réglages sont remplacés et les données complétées.
-- **Mes catégories favorites** : cochez-les dans *Réglages → Mes catégories favorites*. **Pour moi** n'affiche que ces catégories (avec leurs pastilles de filtre) ; *Explorer* montre tout, vos catégories en premier. Aucune catégorie choisie = tout s'affiche.
-- **Favoris** : l'étoile garde un article ; trois onglets (*Favoris*, *Archivés* pour les articles qui ne sont plus publiés, *Historique*).
-- **Recherche et filtres** : champ de recherche (accents ignorés) et bouton *Filtres* : importance minimale, tri (récents ou pertinence), masquer les lus.
-- **Défilement infini** : la suite se charge toute seule en approchant de la fin (cartes « squelettes » pendant le chargement). Les articles sont regroupés par jour (*Aujourd'hui*, *Hier*, puis la date).
-- **Liste compacte** : titres seuls, une ligne par article ; touchez un titre pour déplier résumé et boutons (réglage *Mise en page*, aussi dans *Filtres*).
-- **Balayages (téléphone)** : droite = favori, gauche = marquer comme lu par défaut ; chaque sens se règle dans *Réglages → Gestes et liens* (favori, lu, partager ou rien). Les boutons restent disponibles.
-- **Partager** : le bouton ↗ ouvre le partage du téléphone, ou copie le lien de l'article d'origine si le navigateur n'a pas de partage ; « Copier le lien » est aussi dans le détail d'un article.
-- **Adresse partageable et bouton retour** : chaque vue a son adresse (`#/explore/ai?q=rust`). Le bouton retour revient à la vue précédente **à la même position**, et la place est aussi retrouvée après un rechargement. Pour que « Lire la source » ouvre l'article dans le même onglet (et que le retour vous ramène à votre place), choisissez *Ouvrir les articles → Dans cet onglet*.
-- **Nouveaux articles** : quand le site est mis à jour pendant que vous lisez, un bandeau « ↑ 12 nouveaux articles » apparaît (vérifié toutes les 5 minutes et au retour sur la page) ; la liste ne bouge pas tant que vous ne touchez pas le bandeau.
-- **Premier lancement guidé** : langue, thème et catégories favorites, pour que « Pour moi » ne soit jamais vide (on peut aussi passer). Relançable depuis *Réglages → Accueil*.
-- **Résumés** : phrases extraites du flux (280 caractères maximum), jamais générées. Les articles dont le flux n'en donne pas n'affichent que le titre.
+## Using the site
+- **Navigation** (bottom bar on a phone, top on a computer): **Briefing** (the day's selection), **For me**, **Explore**, **Saved**, **Learn**, **Settings**.
+- **Today's stories**: at the top of *Briefing* and *For me*, up to 10 news items in full screen (2 per source at most), which advance on their own (pause, arrows, left and right zones). They end with "You're up to date!". The colored ring disappears once the story has been seen; a story seen is not counted as an article read.
+- **Logos and images**: each source has its logo (or, if it cannot be found, its first letter). Articles whose feed provides an image show it as a thumbnail (setting *Show article images*).
+- **Learn**: **word of the day**, **daily quiz** (5 questions, the first score counts), a searchable **glossary**, a **day streak** (read an article, finish the stories or take the quiz) and a **weekly recap** (reminded on Monday in *Briefing*).
+- **On the rise**: in *Briefing* and *Explore*, topics mentioned more than usual over 24 h, in at least 2 sources.
+- **Following a topic**: search for a word, then tap "☆ Follow"; its articles are added to *For me*, with the number of new ones. The list is also managed in *Settings → Followed topics*.
+- **Reading level**: *Adult, comfortable with IT* (see everything, by default), *Adult, new to all this* (hides the most technical) or *Child* (simple topics; no security, no finance, no sensitive topics). The last two add a **Plain words** explanation and the words to know to each card. Everything is done by rules, without AI: the source's summary is never rewritten, and this filter **is not parental control** (it may let an unsuitable article through).
+- **Move to another device**: *Settings → Move to another device* exports settings, categories, topics, favorites, reads and streak (file or code to paste). On import, the settings are replaced and the data is added to.
+- **My favorite categories**: tick them in *Settings → My favorite categories*. **For me** only shows those categories (with their filter chips); *Explore* shows everything, with your categories first. No category chosen = everything is shown.
+- **Saved**: the star keeps an article; three tabs (*Saved*, *Archived* for articles that are no longer published, *History*).
+- **Search and filters**: search field (accents ignored) and *Filters* button: minimum importance, sort (newest or relevance), hide read articles.
+- **Infinite scroll**: the rest loads on its own as you near the end ("skeleton" cards while loading). Articles are grouped by day (*Today*, *Yesterday*, then the date).
+- **Compact list**: titles only, one line per article; tap a title to unfold the summary and the buttons (setting *Layout*, also in *Filters*).
+- **Swipes (phone)**: right = favorite, left = mark as read by default; each direction is set in *Settings → Gestures and links* (favorite, read, share or nothing). The buttons remain available.
+- **Share**: the ↗ button opens the phone's share sheet, or copies the original article's link if the browser has no sharing; "Copy link" is also in an article's detail.
+- **Shareable address and back button**: each view has its own address (`#/explore/ai?q=rust`). The back button returns to the previous view **at the same position**, and the place is also found again after a reload. For "Read the source" to open the article in the same tab (and for back to bring you back to your place), choose *Open articles → In this tab*.
+- **New articles**: when the site is updated while you are reading, a banner "↑ 12 new articles" appears (checked every 5 minutes and when you return to the page); the list does not move as long as you do not touch the banner.
+- **Guided first launch**: language, theme and favorite categories, so that "For me" is never empty (you can also skip). Can be started again from *Settings → Home*.
+- **Summaries**: sentences taken from the feed (280 characters maximum), never generated. Articles whose feed does not provide one show only the title.
 
-## Réglages (gardés dans votre navigateur)
-Langue de l'interface et de la traduction · langue des articles affichés (tous / français / anglais) · traduction automatique · catégories favorites · sources masquées · thème (automatique, clair, sombre) · taille du texte · densité · mise en page (cartes ou liste compacte) · titres par jour · résumés (masqués, 2, 3, 5 lignes, entiers) · gestes de balayage (droite et gauche) · ouverture des articles (nouvel onglet ou même onglet) · page d'accueil (Briefing, Pour moi, Explorer) · tri par défaut · importance minimale · masquer les lus · niveau de lecture · images des articles · sujets suivis · installation de l'application · export et import · réinitialiser les réglages · effacer favoris, lectures, série et historique.
+## Settings (kept in your browser)
+Interface and translation language · language of the articles shown (all / French / English) · automatic translation · favorite categories · hidden sources · theme (automatic, light, dark) · text size · density · layout (cards or compact list) · day headings · summaries (hidden, 2, 3, 5 lines, full) · swipe gestures (right and left) · article opening (new tab or same tab) · home page (Briefing, For me, Explore) · default sort · minimum importance · hide read articles · reading level · article images · followed topics · app installation · export and import · reset settings · erase favorites, reads, streak and history.
 
-## Français / English et traduction
-- **Langue par défaut** : celle du navigateur ou du téléphone (français si c'est du français, anglais sinon), modifiable dans *Réglages*.
-- **Traduction** : un article d'une autre langue que la vôtre a un bouton **Traduire** (FR→EN si vous lisez en anglais, EN→FR si vous lisez en français) et « Voir l'original ». L'option « Traduire automatiquement » traduit **seulement les articles visibles à l'écran**, un par un, et s'arrête dès que vous changez de page. « Lire la source » ouvre toujours l'original ; les noms de sources ne sont jamais traduits.
-- **Comment, sans serveur ni clé, gratuitement** : tout se passe dans le navigateur.
-  1. S'il existe, le **traducteur intégré du navigateur** (Chrome/Edge sur ordinateur, en HTTPS) travaille sur l'appareil.
-  2. Sinon, un **petit modèle de traduction** (Marian « opus-mt », via transformers.js) est téléchargé **une seule fois**, après accord (≈ 110 Mo), et exécuté dans un **Web Worker** : l'interface ne se fige pas. Un seul chargement à la fois, jamais deux modèles en mémoire.
-  Sur téléphone (où le traducteur intégré n'existe pas), le modèle utilise beaucoup de mémoire : l'application le dit avant de le télécharger, et la traduction automatique est désactivée par défaut. Les traductions déjà faites sont mémorisées (600 maximum).
-- **Vie privée** : aucun texte n'est envoyé à un service de traduction. Si le modèle est utilisé, le navigateur télécharge le code depuis **jsDelivr** et le modèle depuis **Hugging Face** (ils voient l'adresse IP du visiteur) ; l'utilisateur en est prévenu avant.
-- La traduction automatique est approximative ; elle s'applique aux titres et aux résumés. Les textes de l'interface sont écrits à la main.
+## French / English and translation
+- **Default language**: the one of the browser or the phone (French if it is French, English otherwise), changeable in *Settings*.
+- **Translation**: an article in a language other than yours has a **Translate** button (FR→EN if you read in English, EN→FR if you read in French) and "Show original". The "Automatically translate visible articles" option translates **only the articles visible on screen**, one by one, and stops as soon as you change page. "Read the source" always opens the original; source names are never translated.
+- **How, without a server or a key, for free**: everything happens in the browser.
+  1. If it exists, the **browser's built-in translator** (Chrome/Edge on a computer, over HTTPS) works on the device.
+  2. Otherwise, a **small translation model** (Marian "opus-mt", via transformers.js) is downloaded **once**, after you agree (≈ 110 MB), and runs in a **Web Worker**: the interface does not freeze. Only one load at a time, never two models in memory.
+  On a phone (where the built-in translator does not exist), the model uses a lot of memory: the application says so before downloading it, and automatic translation is off by default. Translations already made are remembered (600 maximum).
+- **Privacy**: no text is sent to a translation service. If the model is used, the browser downloads the code from **jsDelivr** and the model from **Hugging Face** (they see the visitor's IP address); the user is warned before that.
+- Automatic translation is approximate; it applies to titles and summaries. The interface texts are written by hand.
 
-## Installer comme une application
-Le site est une **PWA** : on peut l'ajouter à l'écran d'accueil ou au bureau, il s'ouvre alors en plein écran avec son icône, sans barre d'adresse. Il faut le HTTPS, ce qui est le cas sur GitHub Pages.
-- **Android (Chrome)** et **ordinateur (Chrome, Edge)** : bouton **Installer l'application** dans *Plus* (ou dans *Langue et traduction*) ; sinon via le menu du navigateur, ou l'icône d'installation dans la barre d'adresse.
-- **iPhone / iPad (Safari)** : bouton Partager, puis « Sur l'écran d'accueil » (l'appli l'explique elle-même).
-- **Hors ligne** : la dernière version de la page et les dernières données chargées restent consultables ; la mise à jour des articles demande une connexion. Le service worker ne touche pas aux téléchargements du modèle de traduction (gérés par le navigateur).
-- Les fichiers concernés : `web/manifest.webmanifest`, `web/sw.js`, `web/icons/`. Le logo fourni sert d'icône d'application (192 et 512 px, version « maskable » pour Android, version iOS 180 px), de favicon (`favicon.ico`, 16 et 32 px) et d'image d'en-tête. Pour le changer, remplacez les fichiers de `web/icons/` et `web/favicon.ico` en gardant les mêmes noms et tailles. Après une modification du code, le service worker prend la dernière version dès que vous êtes en ligne ; en cas de souci d'affichage, rechargez une fois.
+## Install as an application
+The site is a **PWA**: it can be added to the home screen or the desktop, and it then opens full screen with its icon, without an address bar. HTTPS is required, which is the case on GitHub Pages.
+- **Android (Chrome)** and **computer (Chrome, Edge)**: **Install the app** button in *More* (or in *Language and translation*); otherwise through the browser menu, or the install icon in the address bar.
+- **iPhone / iPad (Safari)**: Share button, then "Add to Home Screen" (the app explains it itself).
+- **Offline**: the last version of the page and the last loaded data remain readable; updating the articles needs a connection. The service worker does not touch the translation model downloads (handled by the browser).
+- The files involved: `web/manifest.webmanifest`, `web/sw.js`, `web/icons/`. The logo provided serves as the application icon (192 and 512 px, "maskable" version for Android, iOS 180 px version), the favicon (`favicon.ico`, 16 and 32 px) and the header image. To change it, replace the files in `web/icons/` and `web/favicon.ico`, keeping the same names and sizes. After a code change, the service worker takes the latest version as soon as you are online; if the display looks wrong, reload once.
 
-## Comment ça marche
-- `scripts/build-site.ts` reprend l'état précédent (branche `data`, un seul commit écrasé à chaque fois), lit les flux, dédoublonne (même URL ou titre très proche), classe, garde **7 jours** (et toujours au moins les 8 articles les plus récents de chaque catégorie, jusqu'à 45 jours, pour qu'une catégorie peu active ne soit jamais vide), puis génère `site/` (page + `data/articles.json`).
-- Si **aucune** source ne répond (panne réseau), la mise à jour est annulée : le site déjà publié reste intact.
-- Le fichier `data/articles.json` est le seul « backend » : le navigateur le lit et filtre lui-même (`web/api.js`).
-- **Catégories** : chaque source a sa catégorie dans `config/sources.json`. Les articles des sources généralistes (`general`, « Actu tech ») sont rangés d'après leur titre, selon les mots-clés de `config/categories.json` (la catégorie « Industrie » a disparu : ses sources étaient en réalité généralistes). Les anciennes catégories sont converties automatiquement, y compris les favorites des visiteurs.
-- **Logos** : téléchargés une seule fois pendant le build, depuis le site de chaque source, puis gardés dans la branche `data` (`logos/`). Un logo connu n'est jamais retéléchargé ; un échec n'est retenté qu'après 7 jours ; le SVG est refusé. Dans le navigateur, le service worker les sert depuis son cache. Pour forcer le remplacement d'un logo, retirez son entrée de `logos/index.json` dans la branche `data`.
-- **Glossaire** : `web/glossary.js`, écrit à la main (FR/EN, version adulte et enfant). Il alimente le mot du jour, le quiz et « En clair ». Les calculs (niveau de lecture, tendances, série, bilan) sont dans `web/insights.js`.
-- **Favoris** : copiés dans le navigateur avec titre et lien ; quand l'article dépasse 7 jours, il passe dans « Favoris archivés » et reste consultable.
+## How it works
+- `scripts/build-site.ts` takes the previous state (branch `data`, a single commit overwritten every time), reads the feeds, deduplicates (same URL or very close title), ranks, keeps **7 days** (and always at least the 8 most recent articles of each category, up to 45 days, so that a quiet category is never empty), then generates `site/` (page + `data/articles.json`).
+- If **no** source answers (network failure), the update is cancelled: the site already published stays intact.
+- The `data/articles.json` file is the only "backend": the browser reads and filters it itself (`web/api.js`).
+- **Categories**: each source has its category in `config/sources.json`. Articles from general-interest sources (`general`, "Actu tech") are sorted according to their title, using the keywords in `config/categories.json` (the "Industrie" category is gone: its sources were in fact general-interest). Old categories are converted automatically, including visitors' favorites.
+- **Logos**: downloaded only once during the build, from each source's site, then kept in the `data` branch (`logos/`). A known logo is never downloaded again; a failure is only retried after 7 days; SVG is refused. In the browser, the service worker serves them from its cache. To force a logo to be replaced, remove its entry from `logos/index.json` in the `data` branch.
+- **Glossary**: `web/glossary.js`, written by hand (FR/EN, adult and child versions). It feeds the word of the day, the quiz and "Plain words". The calculations (reading level, trends, streak, recap) are in `web/insights.js`.
+- **Favorites**: copied into the browser with title and link; when the article is more than 7 days old, it moves to "Archived favorites" and remains readable.
 
-## Est-ce autorisé ? Que publie le site ?
-Le site republie des **titres, liens, sources, dates, le classement calculé, un court extrait, le logo de la source et l'adresse de l'image de l'article** (280 caractères au plus, tiré du flux RSS), avec un lien vers l'article d'origine. Les résumés sont **activés** (`config/public.json`, `"includeSummary": true`) ; passez-les à `false` pour ne republier que titres et liens. Les flux RSS sont faits pour être repris par des lecteurs, mais les conditions d'utilisation varient selon les sites et je ne suis pas juriste : avant de partager l'adresse largement,
-- vérifiez les conditions des sources qui vous inquiètent et retirez-les de `config/sources.json` si besoin (ou si un éditeur le demande) ;
-- limitez la longueur des extraits (`summaryMaxChars`) ou désactivez-les si un éditeur le demande ;
-- ne republiez jamais le contenu complet des articles (le site ne le fait pas).
-Les logos et les images restent la propriété de leurs éditeurs : retirez une source si son éditeur le demande. Le site n'utilise ni cookie, ni statistiques, ni service tiers ; GitHub peut toutefois journaliser les visites côté hébergement. **Exception à connaître** : les images d'articles ne sont pas copiées, elles sont chargées depuis le site de chaque source (sans référent), qui voit donc l'adresse IP du visiteur. Le réglage *Afficher les images des articles* les coupe.
+## Is it allowed? What does the site publish?
+The site republishes **titles, links, sources, dates, the computed ranking, a short excerpt, the source's logo and the article's image address** (280 characters at most, taken from the RSS feed), with a link to the original article. Summaries are **enabled** (`config/public.json`, `"includeSummary": true`); set them to `false` to republish only titles and links. RSS feeds are meant to be picked up by readers, but the terms of use vary from site to site and I am not a lawyer: before sharing the address widely,
+- check the terms of the sources that worry you and remove them from `config/sources.json` if needed (or if a publisher asks);
+- limit the length of the excerpts (`summaryMaxChars`) or disable them if a publisher asks;
+- never republish the full content of the articles (the site does not do that).
+Logos and images remain the property of their publishers: remove a source if its publisher asks. The site uses no cookie, no statistics and no third-party service; GitHub may however log visits on the hosting side. **Exception to know about**: article images are not copied, they are loaded from each source's site (without a referrer), which therefore sees the visitor's IP address. The *Show article images* setting turns them off.
 
-## Secrets : il n'y en a aucun
-Le dépôt ne contient ni clé, ni jeton, ni mot de passe. Le workflow utilise le jeton **temporaire** fourni automatiquement par GitHub (`github.token`), limité à ce dépôt. N'ajoutez jamais de secret dans ce dépôt public.
+## Secrets: there are none
+The repository contains no key, no token, no password. The workflow uses the **temporary** token provided automatically by GitHub (`github.token`), limited to this repository. Never add a secret to this public repository.
 
-## Personnaliser
-- **Sources** : `config/sources.json` (un bloc par flux : nom, URL, site, langue, catégorie, fiabilité 1–5, officielle ou non ; en option `include` et `exclude`, expressions sur le titre pour un flux trop bavard, `maxPerRun`, nombre d'articles ajoutés par mise à jour, et `fallback_url`, adresse de secours). `npm run verify-sources` teste chaque flux.
-- **Classement** : `config/ranking.json` (poids, seuils, mots-clés). **Doublons / rétention** : `config/dedupe.json`.
-- **Prévisualiser chez soi** : `npm install && npm run build:site`, puis `cd site && python3 -m http.server 8080` et ouvrir `http://localhost:8080`.
-- **Licence** : aucune n'est fournie. Sans licence, personne n'a le droit de réutiliser votre code ; ajoutez-en une (ex. MIT) si vous voulez le permettre.
+## Customize
+- **Sources**: `config/sources.json` (one block per feed: name, URL, site, language, category, reliability 1–5, official or not; optional `include` and `exclude`, title expressions for a feed that talks too much, `maxPerRun`, number of articles added per update, and `fallback_url`, a backup address). `npm run verify-sources` tests each feed.
+- **Ranking**: `config/ranking.json` (weights, thresholds, keywords). **Duplicates / retention**: `config/dedupe.json`.
+- **Preview at home**: `npm install && npm run build:site`, then `cd site && python3 -m http.server 8080` and open `http://localhost:8080`.
+- **License**: none is provided. Without a license, nobody has the right to reuse your code; add one (e.g. MIT) if you want to allow it.
 
-## Dépannage
-- **Une catégorie est vide ou n'a rien de nouveau** : ouvrez *Réglages → Sources* : chaque source indique sa dernière lecture, son erreur éventuelle (`⚠ HTTP 403`…) et son nombre d'articles ; une catégorie vide explique aussi elle-même quelles sources l'alimentent. Dans GitHub, onglet *Actions* → dernière exécution → étape « Run npm run build:site » : les lignes `! Nom : erreur` donnent le détail. `npm run verify-sources` teste toutes les sources chez vous. Une source qui échoue 5 fois de suite est mise en pause 6 h avant un nouvel essai.
-- **Le site ne se met plus à jour** : GitHub désactive les tâches planifiées d'un dépôt public sans activité pendant 60 jours. Onglet *Actions* → réactivez le workflow, ou faites un commit sur `main`.
-- **Erreur « Permission denied » sur la branche `data`** : *Settings* → *Actions* → *General* → *Workflow permissions* → « Read and write permissions ».
-- **Page blanche** : vérifiez que *Pages* est bien en source « GitHub Actions » et que l'exécution est verte.
-- **Les versions des actions GitHub** (`checkout`, `setup-node`, `upload-pages-artifact`, `deploy-pages`) peuvent évoluer ; si GitHub signale une version obsolète, remplacez le numéro dans `.github/workflows/update.yml`.
+## Troubleshooting
+- **A category is empty or has nothing new**: open *Settings → Sources*: each source shows its last read, its possible error (`⚠ HTTP 403`…) and its number of articles; an empty category also explains by itself which sources feed it. On GitHub, *Actions* tab → last run → "Run npm run build:site" step: the lines `! Nom : erreur` give the details. `npm run verify-sources` tests all the sources at home. A source that fails 5 times in a row is paused for 6 hours before a new try.
+- **The site no longer updates**: GitHub disables the scheduled tasks of a public repository with no activity for 60 days. *Actions* tab → re-enable the workflow, or make a commit on `main`.
+- **"Permission denied" error on the `data` branch**: *Settings* → *Actions* → *General* → *Workflow permissions* → "Read and write permissions".
+- **Blank page**: check that *Pages* is indeed using the "GitHub Actions" source and that the run is green.
+- **The GitHub action versions** (`checkout`, `setup-node`, `upload-pages-artifact`, `deploy-pages`) may change; if GitHub reports an obsolete version, replace the number in `.github/workflows/update.yml`.
 
-## État réel
-**Testé** (`npm test`, `tsc` strict) : logos (cache, type réel, refus du SVG, nouvel essai), images des flux, catégories et leur migration, niveau de lecture, glossaire, mot du jour, quiz, série, bilan, tendances, sujets suivis, stories, export et import (y compris un fichier trafiqué) ; collecte, doublons, restauration de l'état entre deux exécutions, fichier public sans résumé, API navigateur (recherche, filtres, langue, favoris, archivage, briefing), manifeste, icônes (dimensions réelles) et service worker (réseau d'abord, hors ligne, anciens caches supprimés), bouton d'installation, adresses partageables, bouton retour et position de défilement, défilement infini et cartes squelettes, titres par jour, liste compacte, balayages (seuils, sens réglables, défilement vertical préservé), partage et copie du lien, bandeau de nouveaux articles, premier lancement guidé, logo et icônes, navigation et catégories favorites, réglages (thème, taille, densité, résumés, sources masquées, importance minimale, réinitialisation), annulation des traductions quand on change de page, disparition de la barre de progression en cas d'échec, worker de traduction (protocole, une seule préparation à la fois, arrêt/libération de la mémoire), textes FR/EN (mêmes clés et variables dans les deux langues), logique de traduction (choix du moteur, accord avant téléchargement, file d'attente, cache), et l'interface complète simulée dans un navigateur de test (changement de langue, boutons Traduire FR→EN et EN→FR, traduction automatique, erreurs) ; génération complète du site avec flux simulés.
-**Non testé** : le workflow sur GitHub même (Actions, Pages, branche `data`) ; les flux RSS réels (URL non vérifiées : lancez `npm run verify-sources`) ; l'affichage sur un vrai téléphone ; **l'installation réelle** (Android, iPhone, ordinateur : je n'ai pas pu cliquer sur « Installer » dans un vrai navigateur) ; **la traduction réelle** : le traducteur intégré de Chrome et le téléchargement du modèle (`Xenova/opus-mt-fr-en` existe ; `opus-mt-en-fr` est attendu sur le même modèle mais n'a pas été vérifié). Les tests utilisent de faux moteurs. Essayez les deux sens sur le site publié avant de le partager.
-**Non implémenté** : notifications, mode hors ligne complet des traductions et du modèle, notifications push, export Markdown/JSON d'un article, autres langues que le français et l'anglais.
+## Actual status
+**Tested** (`npm test`, strict `tsc`): logos (cache, real type, SVG refusal, retry), feed images, categories and their migration, reading level, glossary, word of the day, quiz, streak, recap, trends, followed topics, stories, export and import (including a tampered file); collection, duplicates, state restoration between two runs, public file without summary, browser API (search, filters, language, favorites, archiving, briefing), manifest, icons (real dimensions) and service worker (network first, offline, old caches deleted), install button, shareable addresses, back button and scroll position, infinite scroll and skeleton cards, day headings, compact list, swipes (thresholds, configurable directions, vertical scroll preserved), sharing and link copying, new-articles banner, guided first launch, logo and icons, navigation and favorite categories, settings (theme, size, density, summaries, hidden sources, minimum importance, reset), cancelling translations when changing page, the progress bar disappearing on failure, the translation worker (protocol, only one preparation at a time, stop/memory release), FR/EN texts (same keys and variables in both languages), translation logic (engine choice, consent before download, queue, cache), and the full interface simulated in a test browser (language change, Translate FR→EN and EN→FR buttons, automatic translation, errors); full site generation with simulated feeds.
+**Not tested**: the workflow on GitHub itself (Actions, Pages, `data` branch); the real RSS feeds (URLs not verified: run `npm run verify-sources`); the display on a real phone; **the real installation** (Android, iPhone, computer: I could not click "Install" in a real browser); **real translation**: Chrome's built-in translator and the model download (`Xenova/opus-mt-fr-en` exists; `opus-mt-en-fr` is expected on the same model but has not been verified). The tests use fake engines. Try both directions on the published site before sharing it.
+**Not implemented**: notifications, full offline mode for translations and the model, push notifications, Markdown/JSON export of an article, languages other than French and English.
